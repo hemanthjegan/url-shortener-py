@@ -1,0 +1,61 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔗 URL Shortener</h1>
+      <p class="subtitle">Shorten links, get QR codes, and view stats.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form class="card" method="post" action="{{ url_for('shorten') }}">
+      <label>Long URL</label>
+      <input name="long_url" type="url" placeholder="https://example.com/very/long/link" required>
+
+      <div class="row">
+        <div class="col">
+          <label>Custom short code (optional)</label>
+          <input name="custom_code" type="text" placeholder="my-link">
+        </div>
+        <div class="col">
+          <label>Expires in (days, optional)</label>
+          <input name="expire_days" type="number" min="1" placeholder="7">
+        </div>
+      </div>
+      <button type="submit">Create Short Link</button>
+    </form>
+
+    {% if short_url %}
+    <div class="result card">
+      <h2>Your short link is ready 🎉</h2>
+      <p><strong><a href="{{ short_url }}" target="_blank">{{ short_url }}</a></strong></p>
+      <p>Destination: <code>{{ long_url }}</code></p>
+      <div class="qr">
+        <img src="{{ qr_data_uri }}" alt="QR Code">
+      </div>
+      <p><a class="muted" href="{{ url_for('stats', code=code) }}">View stats</a></p>
+    </div>
+    {% endif %}
+
+    <footer>
+      <p>Built with Flask · MS SQL Server · QR</p>
+    </footer>
+  </div>
+</body>
+</html>

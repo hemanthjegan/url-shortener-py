@@ -1,0 +1,50 @@
+<!-- templates/stats.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats • {{ row['code'] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📈 Link Stats</h1>
+      <p class="subtitle">Overview for <code>{{ row['code'] }}</code></p>
+    </header>
+
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h3>Short URL</h3>
+          <p><a href="{{ short_url }}" target="_blank">{{ short_url }}</a></p>
+
+          <h3>Destination</h3>
+          <p><code>{{ row['long_url'] }}</code></p>
+
+          <h3>Clicks</h3>
+          <p>{{ row['clicks'] }}</p>
+
+          <h3>Created</h3>
+          <p>{{ row['created_at'] }}</p>
+
+          <h3>Expires</h3>
+          <p>
+            {% if row['expires_at'] %}
+              {{ row['expires_at'] }} {% if expired %}(expired){% endif %}
+            {% else %}
+              Never
+            {% endif %}
+          </p>
+        </div>
+        <div class="qr">
+          <img src="{{ qr_data_uri }}" alt="QR Code">
+        </div>
+      </div>
+    </div>
+
+    <p><a href="{{ url_for('index') }}">← Back</a></p>
+  </div>
+</body>
+</html>
